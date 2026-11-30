@@ -1,0 +1,67 @@
+diff --git a/app/app/(tabs)/photos.tsx b/app/app/(tabs)/photos.tsx
+index 4c8ec58..0427586 100644
+--- a/app/app/(tabs)/photos.tsx
++++ b/app/app/(tabs)/photos.tsx
+@@ -3,6 +3,7 @@ import * as ImagePicker from 'expo-image-picker';
+ import { useCallback, useEffect, useMemo, useState } from 'react';
+ import {
+   ActivityIndicator,
++  Alert,
+   Modal,
+   Pressable,
+   ScrollView,
+@@ -175,7 +176,22 @@ export default function Photos() {
+   const [deleting, setDeleting] = useState(false);
+ 
+   function confirmDelete(photo: Photo) {
+-    setPendingDelete(photo);
++    Alert.alert('Delete this photo?', 'It is removed from your account permanently.', [
++      { text: 'Keep', style: 'cancel' },
++      {
++        text: 'Delete',
++        style: 'destructive',
++        onPress: async () => {
++          try {
++            await deletePhoto(photo.id);
++            if (viewingPhotos.length <= 1) closeViewer();
++            await load(month);
++          } catch (err) {
++            setError(describeError(err, 'Could not delete that photo'));
++          }
++        },
++      },
++    ]);
+   }
+ 
+   async function runDelete() {
+diff --git a/app/eslint.config.js b/app/eslint.config.js
+index ed1eb18..8c6d708 100644
+--- a/app/eslint.config.js
++++ b/app/eslint.config.js
+@@ -16,26 +16,4 @@ module.exports = defineConfig([
+       'node_modules/*',
+     ],
+   },
+-  {
+-    rules: {
+-      // react-native-web's Alert is `static alert() {}` — an empty function.
+-      // Calling it in a browser does nothing: no dialog, no callback, no error.
+-      // Deleting a photo, discarding a session and confirming account deletion
+-      // were all wired to it and all silently did nothing on the web while
+-      // looking correct in the source. Use components/ConfirmDialog instead,
+-      // which renders and therefore fails visibly if it is ever broken.
+-      'no-restricted-imports': [
+-        'error',
+-        {
+-          paths: [
+-            {
+-              name: 'react-native',
+-              importNames: ['Alert'],
+-              message: 'Alert does nothing on web (react-native-web stubs it). Use ConfirmDialog.',
+-            },
+-          ],
+-        },
+-      ],
+-    },
+-  },
+ ]);

@@ -8,6 +8,44 @@ moving; say the word and it gets reversed.
 
 ---
 
+## 2026-11-30 — Mutation testing and fault versions for the CIS*4150 study — **approved by Wes**
+
+New dev dependencies (§14): `mutmut==3.9.0` (API) and `@stryker-mutator/core` +
+`@stryker-mutator/jest-runner` 9.6.1 (app). Dev-only. Procedure and results are
+in `study/README.md`.
+
+- **Versions are pinned exactly**, because a mutation score is a measurement
+  and another tool version can generate a different set of mutants.
+  StrykerJS 10 needs Node 22; 9.6.1 is the newest that runs on Node 20, which
+  CI's test jobs use. Installing it moved a few transitive `@babel/*` packages
+  up by patch versions in the lockfile.
+- **mutmut mutates `app/services` only**, the calculation layer, and runs with
+  `--max-children 1`. Every pytest session drops and recreates the tables in
+  one shared `gym_test` database, so parallel workers would interfere with each
+  other. The whole baseline takes about four minutes anyway.
+- **StrykerJS mutates `lib/`**, except `cache.ts` and `queueStore.ts`. The web
+  preset loads their `.web.ts` twins instead, so no test can reach them and
+  they would only add unreachable mutants.
+- **Both setups were checked with a positive control** before the baseline
+  was trusted: a throwaway test killed `units.ts` mutants under Stryker, and a
+  killed mutmut mutant was re-run by hand (10 of 16 smoothing tests fail with
+  it, none without it).
+- **`e2e/serve.js` now drops `node_modules` paths**, as Wrangler does on upload,
+  so the icon-font bug can be detected in the end-to-end harness. A new harness
+  test checks it, and it fails against the old server.
+- **`e2e/` gets its own tsconfig with Node's types.** That test reads the build
+  folder, and the app's tsconfig loads only Jest's types. Adding Node's there
+  would make Node globals look valid in app code, so `e2e/` and
+  `playwright.config.ts` are type-checked separately; `npm run typecheck` runs
+  both.
+- **Fault versions are built by `study/make_faults.sh`** on top of the frozen
+  suite. Two fixes are reverted; the other two no longer revert cleanly, so
+  their behaviour is restored from a patch. Each faulty version passes `tsc`,
+  ESLint and Prettier, so CI can only catch it with a test. Checks that were
+  added as part of a fix (the ESLint ban on `Alert`, the font guard in
+  `verify-build.js`) are removed with the fault, so they cannot count as a
+  detection.
+
 ## 2026-11-11 — Playwright end-to-end tests against the web bundle — **approved by Wes**
 
 New dev dependency (§14): `@playwright/test`. Dev-only, no existing package moved.
