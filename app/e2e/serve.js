@@ -8,6 +8,11 @@
  * never uploaded comes back as HTML with status 200. That is how the icon-font
  * bug reached users, so the harness keeps the behaviour rather than tidying it.
  *
+ * It also drops what the deploy drops. Wrangler skips every path with a
+ * `node_modules` segment when it uploads, so those files exist in the build but
+ * not in production. Serving them here would let a test pass against a file
+ * users never get, which is exactly how the font bug passed every local check.
+ *
  *   node e2e/serve.js <dir> <port>
  */
 const fs = require('node:fs');
@@ -42,7 +47,10 @@ http
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     let file = path.join(root, pathname);
     const inside = file.startsWith(root + path.sep);
-    if (!inside || !fs.existsSync(file) || fs.statSync(file).isDirectory()) file = index;
+    const notUploaded = pathname.split('/').includes('node_modules');
+    if (!inside || notUploaded || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+      file = index;
+    }
 
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
     fs.createReadStream(file).pipe(res);
