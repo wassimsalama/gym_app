@@ -1,12 +1,15 @@
 {
   "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
-  "_comment": "Mutation testing for lib/ (CIS*4150 study, RQ1). See study/README.md. cache.ts and queueStore.ts are skipped because the web preset loads their .web.ts twins instead, so no test can ever reach them and they would only inflate the mutant count.",
+  "_comment": "Mutation testing for lib/ (CIS*4150 study, RQ1). See study/README.md. cache.ts and queueStore.ts are skipped because the web preset loads their .web.ts twins instead, so no test can ever reach them and they would only inflate the mutant count. The jsdom environment is named explicitly: Stryker's Jest runner otherwise ran the tests without the preset's jsdom, so window was undefined.",
   "packageManager": "npm",
   "testRunner": "jest",
   "jest": {
     "projectType": "custom",
     "configFile": "jest.config.js",
-    "enableFindRelatedTests": true
+    "enableFindRelatedTests": true,
+    "config": {
+      "testEnvironment": "jest-environment-jsdom"
+    }
   },
   "coverageAnalysis": "perTest",
   "mutate": ["lib/**/*.ts", "!lib/**/*.d.ts", "!lib/cache.ts", "!lib/queueStore.ts"],
@@ -21,8 +24,12 @@
     "e2e"
   ],
   "reporters": ["clear-text", "progress", "html", "json"],
-  "htmlReporter": { "fileName": "reports/mutation/mutation.html" },
-  "jsonReporter": { "fileName": "reports/mutation/mutation.json" },
+  "htmlReporter": {
+    "fileName": "reports/mutation/mutation.html"
+  },
+  "jsonReporter": {
+    "fileName": "reports/mutation/mutation.json"
+  },
   "tempDirName": ".stryker-tmp",
   "timeoutMS": 10000
 }
