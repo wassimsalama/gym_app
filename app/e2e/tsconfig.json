@@ -1,0 +1,12 @@
+{
+  // Playwright specs and config run in Node, not in the app, so they get Node's
+  // types here and the app's tsconfig leaves them out. Node globals stay
+  // invisible to app code, where using one would be a bug.
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["./**/*.ts", "../playwright.config.ts"]
+}

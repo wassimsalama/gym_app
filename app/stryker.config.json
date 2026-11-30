@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "_comment": "Mutation testing for lib/ (CIS*4150 study, RQ1). See study/README.md. cache.ts and queueStore.ts are skipped because the web preset loads their .web.ts twins instead, so no test can ever reach them and they would only inflate the mutant count.",
+  "packageManager": "npm",
+  "testRunner": "jest",
+  "jest": {
+    "projectType": "custom",
+    "configFile": "jest.config.js",
+    "enableFindRelatedTests": true
+  },
+  "coverageAnalysis": "perTest",
+  "mutate": ["lib/**/*.ts", "!lib/**/*.d.ts", "!lib/cache.ts", "!lib/queueStore.ts"],
+  "ignorePatterns": [
+    "dist",
+    "dist-e2e",
+    "coverage",
+    "playwright-report",
+    "test-results",
+    "reports",
+    ".expo",
+    "e2e"
+  ],
+  "reporters": ["clear-text", "progress", "html", "json"],
+  "htmlReporter": { "fileName": "reports/mutation/mutation.html" },
+  "jsonReporter": { "fileName": "reports/mutation/mutation.json" },
+  "tempDirName": ".stryker-tmp",
+  "timeoutMS": 10000
+}
