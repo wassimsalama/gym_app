@@ -43,6 +43,8 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",
+    "@stryker-mutator/core": "9.6.1",
+    "@stryker-mutator/jest-runner": "9.6.1",
     "@types/jest": "29.5.14",
     "@types/react": "~19.2.2",
     "eslint": "^9.39.5",
@@ -66,7 +68,8 @@
     "test:coverage": "jest --coverage",
     "e2e:build": "EXPO_NO_DOTENV=1 EXPO_PUBLIC_API_URL=http://api.e2e.invalid EXPO_PUBLIC_SUPABASE_URL=https://e2e.supabase.invalid EXPO_PUBLIC_SUPABASE_ANON_KEY=e2e-anon-key expo export --platform web --output-dir dist-e2e --clear && node ../scripts/patch-html.js dist-e2e",
     "e2e": "playwright test",
-    "build:web": "expo export --platform web --output-dir dist --clear"
+    "build:web": "expo export --platform web --output-dir dist --clear",
+    "test:mutation": "stryker run"
   },
   "private": true
 }

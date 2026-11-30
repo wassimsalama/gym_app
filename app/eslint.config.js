@@ -13,6 +13,8 @@ module.exports = defineConfig([
       'coverage/*',
       'playwright-report/*',
       'test-results/*',
+      'reports/*',
+      '.stryker-tmp/*',
       'node_modules/*',
     ],
   },

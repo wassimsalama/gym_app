@@ -38,3 +38,8 @@ blob-report/
 
 # Data
 scripts/.cache/
+
+# Mutation testing output (study/README.md)
+api/mutants/
+app/reports/
+app/.stryker-tmp/
