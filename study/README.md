@@ -6,6 +6,7 @@ early the gated pipeline reports a fault, with the test suite held fixed.
 
 | File | What it is |
 |---|---|
+| `rq1-test-requirements.md` | The RQ1 design document: facts from the code, plus the tables the designed tests come from |
 | `mutation_summary.py` | Turns a mutmut and a StrykerJS run into one Markdown table |
 | `make_faults.sh` | Creates `fault/<name>` branches: the frozen code plus exactly one bug |
 | `faults/*.patch` | The two bugs that have to be re-injected by hand (see below) |

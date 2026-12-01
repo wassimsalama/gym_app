@@ -14,8 +14,13 @@ module.exports = {
   // tsconfig's `@/*` alias. Metro reads tsconfig paths; Jest does not.
   moduleNameMapper: { '^@/(.*)$': '<rootDir>/$1' },
 
+  // Service settings for modules that need them at import; see the file.
+  setupFiles: ['<rootDir>/jest.setup.js'],
+
   // e2e/ holds Playwright specs, which Jest would otherwise pick up by name.
-  testPathIgnorePatterns: ['/node_modules/', '/e2e/', '/dist-e2e/'],
+  // .stryker-tmp holds StrykerJS's copies of the tests while a mutation run is
+  // in progress, or after one is interrupted.
+  testPathIgnorePatterns: ['/node_modules/', '/e2e/', '/dist-e2e/', '/.stryker-tmp/'],
 
   // Count every source file, including ones no test has imported yet. Without
   // this Jest reports only the files a test happened to load, and the figure
