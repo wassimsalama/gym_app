@@ -5,15 +5,20 @@
   python3 study/rq2_timings.py --baseline       # also the ungated pipeline
   python3 study/rq2_timings.py --csv study/results/rq2_runs.csv
 
-Each push to a fault branch is one repetition. A push starts up to three
-workflow runs for the same commit (CI on push, CI on the pull request, E2E on the
-pull request), so runs are grouped by commit:
+Each repetition is one empty commit pushed by study/rq2_run.py, recognised by
+its message ("study: RQ2 repetition N"); other commits on the branch are
+ignored. A push starts three workflow runs for the same commit (CI on push, CI
+on the pull request, E2E on the pull request), so runs are grouped by commit:
 
   t0               earliest run created for that commit (GitHub received the push)
-  first failure    earliest completed_at of any failed job, minus t0
-  pipeline time    latest completed_at of any job, minus t0
-  blocked          True if any job failed (the deploy job cannot run off main,
+  first failure    earliest completion of a failed run, minus t0
+  pipeline time    latest completion of any run, minus t0
+  blocked          True if any run failed (the deploy job cannot run off main,
                    and with required checks on main a failing PR cannot merge)
+
+Times are read per run (a run's `updated_at` once it has completed), which
+costs one API request per branch. --jobs reads them per job instead, which
+names the failing job but costs one request per run.
 
 Cancelled runs are left out: CI cancels an older run on a branch when a newer
 push arrives, so wait for a repetition to finish before pushing the next one.
@@ -43,6 +48,7 @@ from datetime import datetime
 REPO = "wassimsalama/gym_app"
 API = f"https://api.github.com/repos/{REPO}"
 GATE_ADDED = "2026-11-11"
+REPETITION = "study: RQ2 repetition"
 
 
 def tls() -> ssl.SSLContext:
@@ -102,34 +108,48 @@ def fault_branches() -> list[str]:
     return sorted({ref.removeprefix("origin/") for ref in out})
 
 
-def repetitions(branch: str) -> list[dict]:
+def repetitions(branch: str, *, per_job: bool = False) -> list[dict]:
     by_commit: dict[str, list[dict]] = defaultdict(list)
     for run in runs(branch=branch):
+        message = (run.get("head_commit") or {}).get("message", "")
+        if not message.startswith(REPETITION):
+            continue
         if run["status"] == "completed" and run["conclusion"] != "cancelled":
             by_commit[run["head_sha"]].append(run)
 
     rows = []
     for sha, commit_runs in by_commit.items():
         t0 = min(when(r["created_at"]) for r in commit_runs)
-        all_jobs = [(r["name"], j) for r in commit_runs for j in jobs(r) if j["completed_at"]]
-        failed = [(name, j) for name, j in all_jobs if j["conclusion"] == "failure"]
-        first = min(failed, key=lambda item: item[1]["completed_at"], default=None)
+        # (label, finished_at, failed) for each run, or each job with --jobs.
+        if per_job:
+            steps = [
+                (
+                    f"{r['name']} / {j['name']}",
+                    when(j["completed_at"]),
+                    j["conclusion"] == "failure",
+                )
+                for r in commit_runs
+                for j in jobs(r)
+                if j["completed_at"]
+            ]
+        else:
+            steps = [
+                (f"{r['name']} ({r['event']})", when(r["updated_at"]), r["conclusion"] == "failure")
+                for r in commit_runs
+            ]
+        failed = [step for step in steps if step[2]]
+        first = min(failed, key=lambda step: step[1], default=None)
         rows.append(
             {
                 "branch": branch,
                 "commit": sha[:7],
+                "runs": len(commit_runs),
                 "pushed_at": t0.isoformat(),
-                "first_failure_s": (
-                    round((when(first[1]["completed_at"]) - t0).total_seconds()) if first else ""
-                ),
-                "first_failing_job": f"{first[0]} / {first[1]['name']}" if first else "",
-                "pipeline_s": round(
-                    (max(when(j["completed_at"]) for _, j in all_jobs) - t0).total_seconds()
-                )
-                if all_jobs
-                else "",
+                "first_failure_s": round((first[1] - t0).total_seconds()) if first else "",
+                "first_failing": first[0] if first else "",
+                "pipeline_s": round((max(s[1] for s in steps) - t0).total_seconds()),
                 "blocked": bool(failed),
-                "failed_jobs": "; ".join(sorted({f"{n} / {j['name']}" for n, j in failed})),
+                "failed": "; ".join(sorted({s[0] for s in failed})),
             }
         )
     return sorted(rows, key=lambda row: row["pushed_at"])
@@ -162,6 +182,7 @@ def main() -> None:
     parser.add_argument("branches", nargs="*", help="default: every fault/* branch")
     parser.add_argument("--csv", help="also write one row per repetition here")
     parser.add_argument("--baseline", action="store_true", help="summarise the ungated pipeline")
+    parser.add_argument("--jobs", action="store_true", help="time each job (more API requests)")
     args = parser.parse_args()
 
     branches = args.branches or fault_branches()
@@ -170,15 +191,15 @@ def main() -> None:
 
     all_rows = []
     print(
-        "| Fault | Repetitions | Blocked | Time to first failure | Pipeline time | First failing job |"
+        "| Fault | Repetitions | Blocked | Time to first failure | Pipeline time | First to fail |"
     )
     print("|---|---|---|---|---|---|")
     for branch in branches:
-        rows = repetitions(branch)
+        rows = repetitions(branch, per_job=args.jobs)
         all_rows += rows
         firsts = [r["first_failure_s"] for r in rows if r["first_failure_s"] != ""]
         totals = [r["pipeline_s"] for r in rows if r["pipeline_s"] != ""]
-        jobs_seen = sorted({r["first_failing_job"] for r in rows if r["first_failing_job"]})
+        jobs_seen = sorted({r["first_failing"] for r in rows if r["first_failing"]})
         print(
             f"| {branch.removeprefix('fault/')} | {len(rows)} | "
             f"{sum(r['blocked'] for r in rows)}/{len(rows)} | {median_iqr(firsts)} | "

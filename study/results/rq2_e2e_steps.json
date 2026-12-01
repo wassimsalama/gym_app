@@ -1,0 +1,422 @@
+[
+ {
+  "fault": "delete-on-web",
+  "commit": "7ef3c95",
+  "conclusion": "failure",
+  "job_start_s": 8,
+  "job_end_s": 198,
+  "run_end_s": 198,
+  "steps": {
+   "Set up job": 3,
+   "Run actions/checkout@v4": 5,
+   "Run actions/setup-node@v4": 8,
+   "Install": 11,
+   "Browsers": 72,
+   "Build": 17,
+   "Test": 66,
+   "Upload report": 4,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "delete-on-web",
+  "commit": "bd381df",
+  "conclusion": "failure",
+  "job_start_s": 6,
+  "job_end_s": 175,
+  "run_end_s": 176,
+  "steps": {
+   "Set up job": 1,
+   "Run actions/checkout@v4": 1,
+   "Run actions/setup-node@v4": 7,
+   "Install": 17,
+   "Browsers": 37,
+   "Build": 27,
+   "Test": 74,
+   "Upload report": 2,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "delete-on-web",
+  "commit": "7aa4be2",
+  "conclusion": "failure",
+  "job_start_s": 6,
+  "job_end_s": 158,
+  "run_end_s": 159,
+  "steps": {
+   "Set up job": 1,
+   "Run actions/checkout@v4": 1,
+   "Run actions/setup-node@v4": 5,
+   "Install": 14,
+   "Browsers": 41,
+   "Build": 21,
+   "Test": 67,
+   "Upload report": 1,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "delete-on-web",
+  "commit": "530087c",
+  "conclusion": "failure",
+  "job_start_s": 5,
+  "job_end_s": 160,
+  "run_end_s": 160,
+  "steps": {
+   "Set up job": 1,
+   "Run actions/checkout@v4": 1,
+   "Run actions/setup-node@v4": 7,
+   "Install": 14,
+   "Browsers": 35,
+   "Build": 22,
+   "Test": 71,
+   "Upload report": 1,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "delete-on-web",
+  "commit": "f3ab37d",
+  "conclusion": "failure",
+  "job_start_s": 21,
+  "job_end_s": 184,
+  "run_end_s": 185,
+  "steps": {
+   "Set up job": 3,
+   "Run actions/checkout@v4": 4,
+   "Run actions/setup-node@v4": 5,
+   "Install": 11,
+   "Browsers": 52,
+   "Build": 18,
+   "Test": 68,
+   "Upload report": 1,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "icon-font",
+  "commit": "0a803d5",
+  "conclusion": "success",
+  "job_start_s": 6,
+  "job_end_s": 147,
+  "run_end_s": 148,
+  "steps": {
+   "Set up job": 1,
+   "Run actions/checkout@v4": 1,
+   "Run actions/setup-node@v4": 6,
+   "Install": 17,
+   "Browsers": 33,
+   "Build": 28,
+   "Test": 53,
+   "Upload report": 1,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "icon-font",
+  "commit": "b0e6c7b",
+  "conclusion": "success",
+  "job_start_s": 6,
+  "job_end_s": 151,
+  "run_end_s": 152,
+  "steps": {
+   "Set up job": 1,
+   "Run actions/checkout@v4": 1,
+   "Run actions/setup-node@v4": 5,
+   "Install": 18,
+   "Browsers": 37,
+   "Build": 28,
+   "Test": 51,
+   "Upload report": 1,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 1,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "icon-font",
+  "commit": "ecaf7ce",
+  "conclusion": "success",
+  "job_start_s": 6,
+  "job_end_s": 127,
+  "run_end_s": 128,
+  "steps": {
+   "Set up job": 1,
+   "Run actions/checkout@v4": 1,
+   "Run actions/setup-node@v4": 6,
+   "Install": 14,
+   "Browsers": 33,
+   "Build": 21,
+   "Test": 41,
+   "Upload report": 1,
+   "Post Run actions/setup-node@v4": 1,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "icon-font",
+  "commit": "787a45f",
+  "conclusion": "success",
+  "job_start_s": 5,
+  "job_end_s": 124,
+  "run_end_s": 124,
+  "steps": {
+   "Set up job": 1,
+   "Run actions/checkout@v4": 1,
+   "Run actions/setup-node@v4": 5,
+   "Install": 11,
+   "Browsers": 35,
+   "Build": 18,
+   "Test": 43,
+   "Upload report": 1,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 1,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "icon-font",
+  "commit": "9bbaec1",
+  "conclusion": "success",
+  "job_start_s": 6,
+  "job_end_s": 113,
+  "run_end_s": 113,
+  "steps": {
+   "Set up job": 1,
+   "Run actions/checkout@v4": 1,
+   "Run actions/setup-node@v4": 7,
+   "Install": 10,
+   "Browsers": 28,
+   "Build": 18,
+   "Test": 37,
+   "Upload report": 1,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "reset-password",
+  "commit": "20dddda",
+  "conclusion": "failure",
+  "job_start_s": 6,
+  "job_end_s": 163,
+  "run_end_s": 164,
+  "steps": {
+   "Set up job": 0,
+   "Run actions/checkout@v4": 2,
+   "Run actions/setup-node@v4": 7,
+   "Install": 10,
+   "Browsers": 32,
+   "Build": 18,
+   "Test": 84,
+   "Upload report": 1,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 1,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "reset-password",
+  "commit": "9bdca84",
+  "conclusion": "failure",
+  "job_start_s": 6,
+  "job_end_s": 207,
+  "run_end_s": 208,
+  "steps": {
+   "Set up job": 2,
+   "Run actions/checkout@v4": 5,
+   "Run actions/setup-node@v4": 9,
+   "Install": 11,
+   "Browsers": 64,
+   "Build": 18,
+   "Test": 86,
+   "Upload report": 3,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "reset-password",
+  "commit": "b1b6588",
+  "conclusion": "failure",
+  "job_start_s": 6,
+  "job_end_s": 191,
+  "run_end_s": 192,
+  "steps": {
+   "Set up job": 1,
+   "Run actions/checkout@v4": 1,
+   "Run actions/setup-node@v4": 7,
+   "Install": 14,
+   "Browsers": 43,
+   "Build": 22,
+   "Test": 92,
+   "Upload report": 2,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "reset-password",
+  "commit": "c69ca34",
+  "conclusion": "failure",
+  "job_start_s": 8,
+  "job_end_s": 214,
+  "run_end_s": 214,
+  "steps": {
+   "Set up job": 2,
+   "Run actions/checkout@v4": 4,
+   "Run actions/setup-node@v4": 8,
+   "Install": 11,
+   "Browsers": 69,
+   "Build": 18,
+   "Test": 87,
+   "Upload report": 3,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "reset-password",
+  "commit": "5c8f69d",
+  "conclusion": "failure",
+  "job_start_s": 5,
+  "job_end_s": 209,
+  "run_end_s": 210,
+  "steps": {
+   "Set up job": 2,
+   "Run actions/checkout@v4": 1,
+   "Run actions/setup-node@v4": 8,
+   "Install": 17,
+   "Browsers": 44,
+   "Build": 27,
+   "Test": 100,
+   "Upload report": 2,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "unconfirmed-sign-in",
+  "commit": "e26693f",
+  "conclusion": "failure",
+  "job_start_s": 6,
+  "job_end_s": 155,
+  "run_end_s": 156,
+  "steps": {
+   "Set up job": 2,
+   "Run actions/checkout@v4": 1,
+   "Run actions/setup-node@v4": 8,
+   "Install": 14,
+   "Browsers": 34,
+   "Build": 23,
+   "Test": 63,
+   "Upload report": 2,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "unconfirmed-sign-in",
+  "commit": "c51ce46",
+  "conclusion": "failure",
+  "job_start_s": 6,
+  "job_end_s": 160,
+  "run_end_s": 161,
+  "steps": {
+   "Set up job": 0,
+   "Run actions/checkout@v4": 1,
+   "Run actions/setup-node@v4": 6,
+   "Install": 16,
+   "Browsers": 34,
+   "Build": 27,
+   "Test": 67,
+   "Upload report": 1,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "unconfirmed-sign-in",
+  "commit": "fe45390",
+  "conclusion": "failure",
+  "job_start_s": 7,
+  "job_end_s": 161,
+  "run_end_s": 161,
+  "steps": {
+   "Set up job": 1,
+   "Run actions/checkout@v4": 1,
+   "Run actions/setup-node@v4": 6,
+   "Install": 17,
+   "Browsers": 34,
+   "Build": 28,
+   "Test": 64,
+   "Upload report": 1,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 1,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "unconfirmed-sign-in",
+  "commit": "ce6ca9f",
+  "conclusion": "failure",
+  "job_start_s": 7,
+  "job_end_s": 135,
+  "run_end_s": 136,
+  "steps": {
+   "Set up job": 1,
+   "Run actions/checkout@v4": 1,
+   "Run actions/setup-node@v4": 7,
+   "Install": 10,
+   "Browsers": 35,
+   "Build": 18,
+   "Test": 53,
+   "Upload report": 1,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ },
+ {
+  "fault": "unconfirmed-sign-in",
+  "commit": "3f1c7b4",
+  "conclusion": "failure",
+  "job_start_s": 7,
+  "job_end_s": 153,
+  "run_end_s": 154,
+  "steps": {
+   "Set up job": 1,
+   "Run actions/checkout@v4": 1,
+   "Run actions/setup-node@v4": 9,
+   "Install": 14,
+   "Browsers": 38,
+   "Build": 21,
+   "Test": 56,
+   "Upload report": 2,
+   "Post Run actions/setup-node@v4": 0,
+   "Post Run actions/checkout@v4": 0,
+   "Complete job": 0
+  }
+ }
+]
