@@ -43,3 +43,6 @@ scripts/.cache/
 api/mutants/
 app/reports/
 app/.stryker-tmp/
+
+# Raw replay output; regenerate with study/replay_faults.sh
+study/results/replay/
