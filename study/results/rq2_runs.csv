@@ -1,0 +1,21 @@
+branch,commit,runs,pushed_at,first_failure_s,first_failing,pipeline_s,blocked,failed
+fault/delete-on-web,f3ab37d,3,2026-12-01T02:31:17+00:00,185,E2E (pull_request),185,True,E2E (pull_request)
+fault/delete-on-web,530087c,3,2026-12-01T02:36:56+00:00,160,E2E (pull_request),160,True,E2E (pull_request)
+fault/delete-on-web,7aa4be2,3,2026-12-01T02:42:43+00:00,159,E2E (pull_request),159,True,E2E (pull_request)
+fault/delete-on-web,bd381df,3,2026-12-01T02:49:58+00:00,176,E2E (pull_request),176,True,E2E (pull_request)
+fault/delete-on-web,7ef3c95,3,2026-12-01T02:57:19+00:00,198,E2E (pull_request),198,True,E2E (pull_request)
+fault/icon-font,9bbaec1,3,2026-12-01T03:02:59+00:00,,,113,False,
+fault/icon-font,787a45f,3,2026-12-01T03:05:38+00:00,,,124,False,
+fault/icon-font,ecaf7ce,3,2026-12-01T03:08:13+00:00,,,128,False,
+fault/icon-font,b0e6c7b,3,2026-12-01T03:10:51+00:00,,,152,False,
+fault/icon-font,0a803d5,3,2026-12-01T03:16:30+00:00,,,148,False,
+fault/reset-password,5c8f69d,3,2026-12-01T03:20:40+00:00,210,E2E (pull_request),210,True,E2E (pull_request)
+fault/reset-password,c69ca34,3,2026-12-01T03:24:48+00:00,214,E2E (pull_request),214,True,E2E (pull_request)
+fault/reset-password,b1b6588,3,2026-12-01T03:30:28+00:00,192,E2E (pull_request),192,True,E2E (pull_request)
+fault/reset-password,9bdca84,3,2026-12-01T03:37:42+00:00,208,E2E (pull_request),208,True,E2E (pull_request)
+fault/reset-password,20dddda,3,2026-12-01T03:43:15+00:00,164,E2E (pull_request),164,True,E2E (pull_request)
+fault/unconfirmed-sign-in,3f1c7b4,3,2026-12-01T03:47:24+00:00,154,E2E (pull_request),154,True,E2E (pull_request)
+fault/unconfirmed-sign-in,ce6ca9f,3,2026-12-01T03:51:38+00:00,136,E2E (pull_request),136,True,E2E (pull_request)
+fault/unconfirmed-sign-in,fe45390,3,2026-12-01T03:55:47+00:00,161,E2E (pull_request),161,True,E2E (pull_request)
+fault/unconfirmed-sign-in,c51ce46,3,2026-12-01T04:03:08+00:00,161,E2E (pull_request),161,True,E2E (pull_request)
+fault/unconfirmed-sign-in,e26693f,3,2026-12-01T04:08:47+00:00,156,E2E (pull_request),156,True,E2E (pull_request)

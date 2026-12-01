@@ -10,8 +10,11 @@ early the gated pipeline reports a fault, with the test suite held fixed.
 | `mutation_summary.py` | Turns a mutmut and a StrykerJS run into one Markdown table |
 | `make_faults.sh` | Creates `fault/<name>` branches: the frozen code plus exactly one bug |
 | `faults/*.patch` | The two bugs that have to be re-injected by hand (see below) |
+| `replay_faults.sh` | RQ1 bug replay: runs the original and the frozen suite on every fault branch |
+| `rq2_run.py` | RQ2 driver: pushes the repetitions to each fault branch, one at a time |
 | `rq2_timings.py` | Pulls per-push timings for the fault branches from GitHub Actions |
-| `results/` | Recorded results, starting with the baseline mutation scores |
+| `rq2_steps.py` | Pulls per-step timings of the E2E job in each repetition |
+| `results/` | Recorded results: mutation scores, `rq1-replay.md`, `rq2.md` and their data |
 
 ## Order of work
 
@@ -77,34 +80,45 @@ For each fault branch, run the original suite (tests from `rq1-base`) and the
 frozen suite, and note which test, if any, fails:
 
 ```bash
-git switch fault/delete-on-web
-cd app && npm test && npm run e2e:build && npm run e2e     # frozen suite
+study/replay_faults.sh                  # about 6 minutes; every fault/* branch
 ```
 
-For the original suite, check out the old tests on top of the fault branch in a
-scratch worktree (`git checkout rq1-base -- app/__tests__ app/e2e api/tests`).
+It runs both suites on `rq1-frozen` first, as a control, then on each fault,
+each in a throwaway worktree, and prints the results table. Raw Jest and
+Playwright JSON goes to `results/replay/` (not committed). Recorded results:
+`results/rq1-replay.md`.
 
 ## RQ2: pipeline timings
 
 1. Turn on branch protection for `main` and require the CI and E2E checks.
    Without it, "blocked before merge" is not true.
 2. Push each fault branch and open a PR into `main`. **Never merge one.**
-3. For each repetition (at least five), push an empty commit and wait until
-   every run on it has finished before pushing the next. A newer push cancels
-   the older run on a branch, and cancelled runs are not counted:
+3. Run the repetitions (about 1 h 45 min for 4 faults × 5):
 
    ```bash
-   git commit --allow-empty -m "study: repetition 2" && git push
+   api/.venv/bin/python study/rq2_run.py
    ```
+
+   For each fault, one at a time, it pushes an empty commit ("study: RQ2
+   repetition N of 5") and waits until all three runs on it (CI on the push,
+   CI on the PR, E2E) have finished before pushing the next. A newer push
+   cancels the older run on a branch, and cancelled runs are not counted. It
+   resumes where it stopped. Only commits whose message starts with "study:
+   RQ2 repetition" are counted, so push repetitions by hand only with that
+   message.
 
 4. Collect the results:
 
    ```bash
    api/.venv/bin/python study/rq2_timings.py --baseline --csv study/results/rq2_runs.csv
+   api/.venv/bin/python study/rq2_steps.py
    ```
 
    The API's venv is used for its CA certificates; python.org's macOS Python
-   has none. The ungated baseline comes from CI runs on `main` before 11 Nov
-   2026: median 46 s, IQR 41–50 s, n = 18.
+   has none. Without a token GitHub allows 60 API requests an hour, so run
+   these some time after the driver stops polling. The ungated baseline comes
+   from CI runs on `main` before 11 Nov 2026: median 46 s, IQR 41–50 s,
+   n = 18. Recorded results: `results/rq2.md`.
 
-5. Close the PRs without merging, then delete the fault branches.
+5. After the report is submitted, close the PRs without merging, then delete
+   the fault branches. The workflow runs stay on GitHub.
