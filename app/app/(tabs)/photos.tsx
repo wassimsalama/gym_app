@@ -3,6 +3,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   Modal,
   Pressable,
   ScrollView,
@@ -175,7 +176,22 @@ export default function Photos() {
   const [deleting, setDeleting] = useState(false);
 
   function confirmDelete(photo: Photo) {
-    setPendingDelete(photo);
+    Alert.alert('Delete this photo?', 'It is removed from your account permanently.', [
+      { text: 'Keep', style: 'cancel' },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await deletePhoto(photo.id);
+            if (viewingPhotos.length <= 1) closeViewer();
+            await load(month);
+          } catch (err) {
+            setError(describeError(err, 'Could not delete that photo'));
+          }
+        },
+      },
+    ]);
   }
 
   async function runDelete() {
