@@ -158,13 +158,6 @@ export async function signUp(email: string, password: string) {
   return supabase.auth.signUp({
     email: email.trim(),
     password,
-    // Without this the confirmation link goes to whatever Supabase's Site URL
-    // happens to be. That is a single global value, so it is wrong for anyone
-    // signing up from a different origin, and it was pointing at
-    // http://localhost:3000 for the first weeks this was live — every account
-    // created then got a confirmation link that led nowhere, and those users
-    // cannot sign in at all, because an unconfirmed email is rejected.
-    options: { emailRedirectTo: appUrl('/') },
   });
 }
 

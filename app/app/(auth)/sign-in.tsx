@@ -57,13 +57,7 @@ export default function SignIn() {
     const { error: authError } = await signIn(email, password);
 
     if (authError) {
-      // An unconfirmed address is not a wrong password, and must not be
-      // throttled like one — the account is unreachable no matter how many
-      // times it is typed correctly, so counting attempts only locks someone
-      // out of the screen that offers the actual remedy.
-      if (authError.code === 'email_not_confirmed') {
-        setUnconfirmed(true);
-      } else if (isServerFault(authError)) {
+      if (isServerFault(authError)) {
         // Not a failed attempt. The server was unreachable or broken, so this
         // says nothing about the password and must not count toward a lockout —
         // otherwise an outage locks people out of the one screen they are
