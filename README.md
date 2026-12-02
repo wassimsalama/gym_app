@@ -135,8 +135,8 @@ Or from the repo root: `npm run db`, `npm run api`, `npm run web`.
 ### Checks
 
 ```bash
-cd api && ./.venv/bin/ruff check . && ./.venv/bin/pytest && ./.venv/bin/alembic check
-cd app && npm run typecheck && npm run lint && npm run format:check
+(cd api && ./.venv/bin/ruff check . && ./.venv/bin/pytest && ./.venv/bin/alembic check)
+(cd app && npm run typecheck && npm run lint && npm run format:check)
 ```
 
 ## Layout
