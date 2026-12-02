@@ -19,8 +19,11 @@ module.exports = {
 
   // e2e/ holds Playwright specs, which Jest would otherwise pick up by name.
   // .stryker-tmp holds StrykerJS's copies of the tests while a mutation run is
-  // in progress, or after one is interrupted.
-  testPathIgnorePatterns: ['/node_modules/', '/e2e/', '/dist-e2e/', '/.stryker-tmp/'],
+  // in progress, or after one is interrupted. Anchored to <rootDir> so that
+  // only those copies are skipped: Stryker runs Jest from inside its sandbox,
+  // where every test path contains .stryker-tmp, and an unanchored pattern
+  // left it with no tests to run.
+  testPathIgnorePatterns: ['/node_modules/', '/e2e/', '/dist-e2e/', '<rootDir>/.stryker-tmp/'],
 
   // Count every source file, including ones no test has imported yet. Without
   // this Jest reports only the files a test happened to load, and the figure
